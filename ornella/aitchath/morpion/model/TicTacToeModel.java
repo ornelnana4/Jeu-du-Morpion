@@ -13,11 +13,9 @@ public class TicTacToeModel {
     private final static int BOARD_HEIGHT = 3;
     private final static int WINNING_COUNT = 3;
 
-    private final ObjectProperty<Owner> turn =
-            new SimpleObjectProperty<>(Owner.FIRST);
+    private final ObjectProperty<Owner> turn = new SimpleObjectProperty<>(Owner.FIRST);
 
-    private final ObjectProperty<Owner> winner =
-            new SimpleObjectProperty<>(Owner.NONE);
+    private final ObjectProperty<Owner> winner = new SimpleObjectProperty<>(Owner.NONE);
 
     private final ObjectProperty<Owner>[][] board;
     private final BooleanProperty[][] winningBoard;
@@ -40,8 +38,7 @@ public class TicTacToeModel {
     }
 
     private static class TicTacToeModelHolder {
-        private static final TicTacToeModel INSTANCE =
-                new TicTacToeModel();
+        private static final TicTacToeModel INSTANCE = new TicTacToeModel();
     }
 
     // -------------------------
@@ -175,31 +172,38 @@ public class TicTacToeModel {
     }
 
     public StringExpression getEndOfGameMessage() {
+    	    return new StringBinding() {
 
-        return new StringBinding() {
+    	        {
+    	            // On lie le binding à winner ET à toutes les cases
+    	            super.bind(winner);
 
-            {
-                super.bind(winner);
-            }
+    	            for (int i = 0; i < BOARD_HEIGHT; i++) {
+    	                for (int j = 0; j < BOARD_WIDTH; j++) {
+    	                    super.bind(board[i][j]);
+    	                }
+    	            }
+    	        }
 
-            @Override
-            protected String computeValue() {
+    	        @Override
+    	        protected String computeValue() {
 
-                if(winner.get() == Owner.FIRST){
-                    return "Game over. Le gagnant est le premier joueur.";
-                }
+    	            if (winner.get() == Owner.FIRST) {
+    	                return "Game over. Le gagnant est le premier joueur.";
+    	            }
 
-                if(winner.get() == Owner.SECOND){
-                    return "Game over. Le gagnant est le second joueur.";
-                }
+    	            if (winner.get() == Owner.SECOND) {
+    	                return "Game over. Le gagnant est le second joueur.";
+    	            }
 
-                if(noMoreMoves()){
-                    return "Game over. Match nul.";
-                }
+    	            if (noMoreMoves()) {
+    	                return "Game over. Match nul.";
+    	            }
 
-                return "";
-            }
-        };
+    	            return "";
+    	        }
+    	    };
+
     }
 
     // -------------------------

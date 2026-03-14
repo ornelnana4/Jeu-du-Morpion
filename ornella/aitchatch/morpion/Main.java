@@ -19,7 +19,7 @@ public class Main extends Application {
                 getClass().getResource("morpion.fxml")
         );
 
-        Scene scene = new Scene(root, 400, 400);
+        Scene scene = new Scene(root, 600, 600);
         stage.setTitle("FXML Welcome");
         stage.setScene(scene);
         stage.show();

@@ -12,7 +12,7 @@ public class TicTacToeSquare extends Label {
 
     public TicTacToeSquare(final int row, final int column) {
 
-        setMinSize(70, 70);
+        setMinSize(100, 100);
         setFont(new Font(40));
         setStyle("-fx-border-color: black; -fx-alignment: center;");
 

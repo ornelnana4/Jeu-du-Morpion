@@ -1,5 +1,6 @@
 package ornella.aitchath.morpion.controller;
 
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -60,6 +61,19 @@ public class TicTacToeController {
         // Message de fin
         endMessage.textProperty().bind(
                 model.getEndOfGameMessage()
+        );
+        // 🔥 COULEURS DYNAMIQUES DES SCORES (AJOUT ICI)
+        // ---------------------------------------------------------
+        scoreX.styleProperty().bind(
+                Bindings.when(model.turnProperty().isEqualTo(Owner.FIRST))
+                        .then("-fx-background-color: cyan; -fx-padding: 5; -fx-font-weight: bold;")
+                        .otherwise("-fx-background-color: lightcoral; -fx-padding: 5;")
+        );
+
+        scoreO.styleProperty().bind(
+                Bindings.when(model.turnProperty().isEqualTo(Owner.SECOND))
+                        .then("-fx-background-color: cyan; -fx-padding: 5; -fx-font-weight: bold;")
+                        .otherwise("-fx-background-color: lightcoral; -fx-padding: 5;")
         );
         
     }
